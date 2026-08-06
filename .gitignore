@@ -3,8 +3,12 @@ venv/
 __pycache__/
 *.pyc
 
+# Virtual Environment
+backend/venv/
+
 # Environment Variables
 .env
+backend/.env
 
 # Node
 node_modules/
@@ -18,3 +22,7 @@ node_modules/
 # Build
 build/
 dist/
+
+# OS
+.DS_Store
+Thumbs.db
