@@ -1,10 +1,25 @@
+
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
-from app.database.mongodb import client
+from app.database.mongodb import client, create_indexes
+from app.routes.auth_routes import router as auth_router
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    create_indexes()
+    yield
+
 
 app = FastAPI(
     title="AI Smart Complaint System API",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
+
+
+app.include_router(auth_router)
 
 
 @app.get("/")
@@ -28,8 +43,7 @@ def database_status():
         return {
             "database": "Connected"
         }
-    except Exception as e:
+    except Exception:
         return {
-            "database": "Not Connected",
-            "error": str(e)
+            "database": "Not Connected"
         }
