@@ -45,3 +45,8 @@ class UserResponse(BaseModel):
     name: str
     email: EmailStr
     role: Literal["citizen", "officer", "admin"]
+    
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    user: UserResponse
