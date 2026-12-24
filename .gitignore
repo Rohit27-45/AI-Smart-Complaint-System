@@ -1,20 +1,42 @@
-# Python
-venv/
-__pycache__/
-*.pyc
 
-# Virtual Environment
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+venv/
+.venv/
+env/
 backend/venv/
 
 # Environment Variables
 .env
+.env.*
 backend/.env
+!.env.example
+
+# Testing and Coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Sensitive Files
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Jupyter Notebook
+.ipynb_checkpoints/
 
 # Node
 node_modules/
 
-# VS Code
+# IDE Configuration
 .vscode/
+.idea/
 
 # Logs
 *.log
@@ -23,6 +45,6 @@ node_modules/
 build/
 dist/
 
-# OS
+# Operating System
 .DS_Store
 Thumbs.db
